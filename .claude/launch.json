@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "polyglot-builder",
+      "name": "3ls",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "http-server", "-p", "4173", "-c-1", "."],
       "port": 4173

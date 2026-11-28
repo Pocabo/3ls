@@ -1,5 +1,5 @@
 {
- "_about": "🇫🇷 프랑스어 언어팩 — Polyglot Builder\nCEFR 매핑 10레벨 커리큘럼.\nLevel 1-2  : 발음·인사·기초 문법(관사/대명사/부정문) — 원 커리큘럼의\n\"연결부 부족\"을 보완하기 위해 관사·대명사·의문사를 추가함.\nLevel 3-5  : Phase A (블록 조립) — 주제 어휘 + 현재형\nLevel 6-8  : Phase B (빈칸/변형) — 과거·미래 시제, 목적어 대명사 y/en\nLevel 9-10 : Phase C (자유 작문) — subjonctif, conditionnel, 문체\n단어 데이터는 Notion \"🇫🇷 프랑스어 단어책\" DB와 동기화되어 있음.",
+ "_about": "🇫🇷 프랑스어 언어팩 — 3Ls\nCEFR 매핑 10레벨 커리큘럼.\nLevel 1-2  : 발음·인사·기초 문법(관사/대명사/부정문) — 원 커리큘럼의\n\"연결부 부족\"을 보완하기 위해 관사·대명사·의문사를 추가함.\nLevel 3-5  : Phase A (블록 조립) — 주제 어휘 + 현재형\nLevel 6-8  : Phase B (빈칸/변형) — 과거·미래 시제, 목적어 대명사 y/en\nLevel 9-10 : Phase C (자유 작문) — subjonctif, conditionnel, 문체\n단어 데이터는 Notion \"🇫🇷 프랑스어 단어책\" DB와 동기화되어 있음.",
  "id": "fr",
  "target": "fr",
  "name": "프랑스어",

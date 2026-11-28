@@ -7,38 +7,35 @@
 <meta name="description" content="3Ls (Language Learning Library) — CEFR 기반 다국어 학습 PWA. 오프라인 지원.">
 <!-- PWA -->
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#3b5bdb">
+<meta name="theme-color" content="#ffffff">
+<script>/* 첫 화면 전에 테마를 단다(깜빡임 방지) — 규칙은 아래 applyTheme 와 같다 */
+try{var t=localStorage.getItem('3ls.theme');if(t=='dark')t='gray';if(t!='light'&&t!='gray'&&t!='black')t=matchMedia('(prefers-color-scheme: dark)').matches?'gray':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="3Ls">
 <style>
-:root{ /* 라이트 (기본) */
+:root{ --font:'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif }
+/* 테마 — html 의 data-theme(light·gray·black)이 고른다. 설정 화면의 견본 카드도 같은 속성을 달아 그 테마 색으로 그린다 */
+:root, [data-theme="light"]{
   --bg:#f6f7fb; --card:#ffffff; --ink:#1c2233; --sub:#5b6478; --line:#e3e7f0;
   --accent:#3b5bdb; --accent-soft:#e7ecfd; --good:#2f9e44; --good-soft:#e6f7ea;
-  --bad:#e03131; --bad-soft:#fdecec; --warn:#e8890c; --warn-soft:#fdf3e3;
+  --bad:#e03131; --bad-soft:#fdecec; --warn:#e8890c; --warn-soft:#fdf3e3; --hit:#ffe9a8;
   --lock:#aab1c2; --radius:14px; --shadow:0 1px 3px rgba(20,30,60,.08),0 8px 24px rgba(20,30,60,.06);
+  color-scheme:light;
 }
-/* 다크 값 (수동으로 다크 선택 시) */
-:root[data-theme="dark"]{
-  --bg:#12141c; --card:#1c2030; --ink:#e8ebf5; --sub:#9aa3b8; --line:#2b3147;
-  --accent:#748ffc; --accent-soft:#26304f; --good:#51cf66; --good-soft:#1e3527;
-  --bad:#ff6b6b; --bad-soft:#3d2426; --warn:#ffa94d; --warn-soft:#3a2f1d; --lock:#555d73;
-  --shadow:0 1px 3px rgba(0,0,0,.4);
+/* 다크 공통 — 연한 배경은 반투명이라 그레이·블랙 어느 바탕 위에서도 같은 느낌이 난다 */
+[data-theme="gray"], [data-theme="black"]{
+  --accent:#748ffc; --accent-soft:rgba(116,143,252,.16); --good:#51cf66; --good-soft:rgba(81,207,102,.16);
+  --bad:#ff6b6b; --bad-soft:rgba(255,107,107,.16); --warn:#ffa94d; --warn-soft:rgba(255,169,77,.16);
+  --hit:rgba(255,212,59,.28); --shadow:0 1px 3px rgba(0,0,0,.4); color-scheme:dark;
 }
-/* 시스템 다크 — 사용자가 수동 지정(data-theme) 안 했을 때만 적용 */
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme]){
-    --bg:#12141c; --card:#1c2030; --ink:#e8ebf5; --sub:#9aa3b8; --line:#2b3147;
-    --accent:#748ffc; --accent-soft:#26304f; --good:#51cf66; --good-soft:#1e3527;
-    --bad:#ff6b6b; --bad-soft:#3d2426; --warn:#ffa94d; --warn-soft:#3a2f1d; --lock:#555d73;
-    --shadow:0 1px 3px rgba(0,0,0,.4);
-  }
-}
+[data-theme="gray"]{ --bg:#323339; --card:#3b3c43; --ink:#e3e5e8; --sub:#a3a6ad; --line:#46474f; --lock:#6b6e76 }
+[data-theme="black"]{ --bg:#000000; --card:#141414; --ink:#e8e8e8; --sub:#9a9a9a; --line:#2a2a2a; --lock:#555555 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6;
+body{font-family:var(--ui-pick,) var(--font); background:var(--bg); color:var(--ink); line-height:1.6;
   word-break:keep-all} /* 한국어: 글자 단위가 아니라 어절(공백) 단위로만 줄바꿈 */
 button{font:inherit; cursor:pointer; border:none; background:none; color:inherit}
 input,textarea,select{font:inherit; color:inherit}
@@ -143,14 +140,14 @@ h2{font-size:1.15rem; margin-bottom:10px}
 .dl-item{margin-bottom:10px; padding:14px 16px}
 .dl-item .read-title{font-size:1rem}
 .dl-item .flashbtns{justify-content:flex-start; margin-top:10px}
-.read-src{font-size:.82rem; color:var(--muted); margin-top:3px}
+.read-src{font-size:.82rem; color:var(--sub); margin-top:3px}
 .read-body{border-block-start:1px solid var(--line); font-size:1rem}
 .read-line{padding-block:10px; padding-inline:4px; border-block-end:1px solid var(--line);
            cursor:pointer; content-visibility:auto; contain-intrinsic-size:auto 52px}
-.read-line:hover{background:var(--soft)}
+.read-line:hover{background:var(--bg)}
 .read-t{font-size:1.05em; line-height:1.7}
 .read-t .speak{margin-inline-start:6px; vertical-align:middle}
-.read-n{display:inline-block; min-inline-size:2.6em; margin-inline-end:8px; color:var(--muted);
+.read-n{display:inline-block; min-inline-size:2.6em; margin-inline-end:8px; color:var(--sub);
         font-size:.72em; font-variant-numeric:tabular-nums; vertical-align:baseline; user-select:none}
 /* 세로쓰기(縦書き) — 한중일 고전을 인쇄된 모양대로 읽기 위한 모드.
    위에서 아래로 흐르고 단이 오른쪽에서 왼쪽으로 쌓인다. 그래서 스크롤이 가로가 되고,
@@ -166,39 +163,38 @@ h2{font-size:1.15rem; margin-bottom:10px}
    표지가 두 자 이하일 때만(.n2) 붙인다 — 1:31 같은 긴 표지를 뭉개지 않게. */
 .read-body.vert .read-line{max-block-size:none}
 .read-body.vert .read-m, .read-body.vert .read-notes{max-block-size:26em}
-.read-line.hit{background:#ffe9a8; transition:background .5s}
-html[data-theme=dark] .read-line.hit{background:#4a3f18}
+.read-line.hit{background:var(--hit); transition:background .5s}
 .read-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 12px}
 .read-toc{flex:1 1 200px; min-width:0; padding:7px 9px; border:1px solid var(--line);
-          border-radius:9px; background:var(--card); color:var(--fg); font-size:.9rem}
+          border-radius:9px; background:var(--card); color:var(--ink); font-size:.9rem}
 .read-find{flex:1 1 160px; min-width:0; padding:7px 10px; border:1px solid var(--line);
-           border-radius:9px; background:var(--card); color:var(--fg); font-size:.9rem}
+           border-radius:9px; background:var(--card); color:var(--ink); font-size:.9rem}
 .read-size button{padding:5px 10px; border:1px solid var(--line); border-radius:8px;
-                  background:var(--card); color:var(--fg); cursor:pointer; font-size:.85rem}
+                  background:var(--card); color:var(--ink); cursor:pointer; font-size:.85rem}
 .read-resume{display:flex; align-items:center; justify-content:space-between; gap:10px;
              padding:9px 12px; margin-bottom:12px; border:1px solid var(--line);
-             border-radius:10px; background:var(--soft); font-size:.88rem}
+             border-radius:10px; background:var(--bg); font-size:.88rem}
 .read-hits{margin-bottom:12px; max-height:230px; overflow:auto; border:1px solid var(--line); border-radius:10px}
 .read-hit{padding:8px 11px; border-bottom:1px solid var(--line); cursor:pointer; font-size:.88rem}
 .read-hit:last-child{border-bottom:0}
-.read-hit:hover{background:var(--soft)}
+.read-hit:hover{background:var(--bg)}
 .read-hit b{color:var(--accent)}
 .rd-pop{position:fixed; z-index:60; max-width:min(320px,88vw); padding:11px 13px;
         border:1px solid var(--line); border-radius:12px; background:var(--card);
         box-shadow:0 10px 30px rgba(0,0,0,.18); font-size:.9rem}
 .rd-pop .rp-w{font-weight:700; font-size:1.05rem; margin-bottom:2px}
-.rd-pop .rp-src{font-size:.72rem; color:var(--muted); margin-bottom:6px}
+.rd-pop .rp-src{font-size:.72rem; color:var(--sub); margin-bottom:6px}
 .rd-pop .rp-m{line-height:1.55}
 .rd-pop .rp-act{display:flex; gap:6px; margin-top:9px}
 .rd-pop .rp-act button{flex:1; padding:5px 8px; border:1px solid var(--line); border-radius:8px;
-                       background:var(--soft); color:var(--fg); cursor:pointer; font-size:.82rem}
-.read-m{display:none; margin-block-start:6px; color:var(--muted); font-size:.94em; line-height:1.6}
+                       background:var(--bg); color:var(--ink); cursor:pointer; font-size:.82rem}
+.read-m{display:none; margin-block-start:6px; color:var(--sub); font-size:.94em; line-height:1.6}
 .read-notes{display:none; margin-block-start:7px; flex-wrap:wrap; gap:6px}
 .read-line.open .read-m{display:block}
 .read-line.open .read-notes{display:flex}
-.read-note{font-size:.8rem; background:var(--soft); border:1px solid var(--line);
-  border-radius:6px; padding:2px 7px; color:var(--muted)}
-.read-note b{color:var(--fg)}
+.read-note{font-size:.8rem; background:var(--bg); border:1px solid var(--line);
+  border-radius:6px; padding:2px 7px; color:var(--sub)}
+.read-note b{color:var(--ink)}
 .read-gap{block-size:14px}
 /* RTL 대응: 아랍어·히브리어 등은 첫 글자의 방향을 따라 자동 정렬 (팩 수정 불필요) */
 .w-word,.wb-card-word,.wb-card-ex,.flashcard .big,.flashcard .ex,.blankline,.block{unicode-bidi:plaintext}
@@ -213,9 +209,9 @@ html[data-theme=dark] .read-line.hit{background:#4a3f18}
 .wordtable td.col-word .w-ipa{white-space:normal}
 .gender{font-size:.7rem; font-weight:800; border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:middle}
 .gender.m{background:#dbe4ff; color:#3b5bdb} .gender.f{background:#ffdeeb; color:#d6336c} .gender.mf{background:#e5dbff; color:#7048e8}
-@media (prefers-color-scheme: dark){
-  .gender.m{background:#2a3457; color:#91a7ff} .gender.f{background:#4a2436; color:#faa2c1} .gender.mf{background:#382a57; color:#b197fc}
-}
+:is([data-theme="gray"],[data-theme="black"]) .gender.m{background:#2a3457; color:#91a7ff}
+:is([data-theme="gray"],[data-theme="black"]) .gender.f{background:#4a2436; color:#faa2c1}
+:is([data-theme="gray"],[data-theme="black"]) .gender.mf{background:#382a57; color:#b197fc}
 .speak{color:var(--accent); font-size:1rem; padding:2px 6px; border-radius:8px}
 .speak:hover{background:var(--accent-soft)}
 /* ── 플래시카드 ── */
@@ -279,6 +275,29 @@ textarea.compose:focus{border-color:var(--accent)}
 .dots span{width:12px; height:12px; border-radius:50%; background:var(--line)}
 .dots span.ok{background:var(--good)} .dots span.no{background:var(--bad)}
 .empty{text-align:center; color:var(--sub); padding:40px 0}
+/* 본문 글꼴(화면 설정) — 배우는 내용이 나오는 자리. 안 골랐으면 화면 글꼴을 따른다 */
+.wordtable, .flashcard, .wb-card, .choiceopt, .ex-prompt, .blankline, .block, .grammarbox, .read-body, .rd-pop, .font-sample.body{
+  font-family:var(--body-pick,) var(--ui-pick,) var(--font)}
+/* ── 화면 설정: 테마 견본 카드 · 글꼴 ── */
+.theme-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px}   /* 폰에서도 두 칸 */
+.theme-opt{display:block; width:100%; padding:8px; border:2px solid var(--line); border-radius:var(--radius); background:var(--card); text-align:left}
+.theme-opt:hover{border-color:var(--sub)}
+.theme-opt.on{border-color:var(--accent)}
+.theme-opt b{display:block; padding:6px 2px 0; font-size:.92rem}
+.tp-two{display:grid}                                     /* 시스템: 라이트·그레이 견본을 겹쳐 반씩 보인다 */
+.tp-two > .tp{grid-area:1/1}
+.tp-two > .tp + .tp{clip-path:inset(0 0 0 50%)}
+.tp{background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:7px; font-size:.72rem; line-height:1.6}
+.tp i{display:inline-block; font-style:normal; padding:0 6px; margin:0 3px 5px 0; border-radius:6px; background:var(--accent-soft); color:var(--accent)}
+.tp div{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:5px 7px}
+.tp small{color:var(--sub)}
+.tp .ok{padding:0 6px; border-radius:6px; background:var(--good-soft); color:var(--good)}
+.tp .go{padding:0 8px; border-radius:6px; background:var(--accent); color:#fff}
+.font-sample{font-size:1.3rem; padding:10px 14px; margin:4px 0 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg)}
+.font-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.font-row input{flex:1 1 180px; min-width:0; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg)}
+.font-row .btn{padding:9px 14px}
+label.btn{cursor:pointer}
 footer{max-width:900px; margin:0 auto; padding:0 16px 30px; color:var(--sub); font-size:.8rem; text-align:center}
 a{color:var(--accent)}
 /* ── 단어은행 (전체 단어 검색/필터) ── */
@@ -349,7 +368,7 @@ a{color:var(--accent)}
     <button class="hbtn" id="menuBtn" onclick="App.toggleMenu(event)" aria-haspopup="true" aria-expanded="false" title="메뉴"><span class="hbtn-ic">⚙</span><span class="hbtn-tx" id="txMenu"> Menu</span></button>
     <div class="menu-panel" id="menuPanel">
       <div class="menu-label" id="txMScreen">화면</div>
-      <button class="menu-item" onclick="App.cycleTheme()">🌗 <span id="txMTheme">테마</span> <span class="r" id="themeLabel">시스템</span></button>
+      <button class="menu-item" onclick="App.closeMenu(); App.go('settings')">🎨 <span id="txMTheme">화면 설정</span> <span class="r" id="themeLabel">시스템</span></button>
       <div class="menu-sep"></div>
       <div class="menu-label" id="txMPacks">언어팩</div>
       <button class="menu-item" id="txMLibrary" onclick="App.closeMenu(); App.toggleLibrary()">📚 서재 (원서·단어장 받기)</button>
@@ -400,9 +419,27 @@ const App = (() => {
      (예: 단어은행, 새 번역 방향) · MINOR=UI·UX 변경 · PATCH=버그 수정·기존 팩 단어 추가.
      왼쪽이 오르면 오른쪽은 0으로 리셋. 자세한 이력은 CHANGELOG.md 참고. 새 버전을 낼 땐 이 값과
      service-worker.js의 CACHE 상수를 함께 올려주세요(같은 문자열=앱 버전이라 헷갈리지 않습니다). */
-  const APP_VERSION = '7.3.0.0';
-  const STORE_KEY = 'polyglotBuilder.v1';
-  const PACKS_KEY = 'polyglotBuilder.customPacks.v1';
+  const APP_VERSION = '7.3.1.1';
+  // 저장 키를 다른 키와 같은 3ls. 로 옮긴다(v7.3.1.1, 한 번). 못 옮기면 이번 실행은 옛 키를 그대로 쓴다 — 진도를 빈 값으로 덮지 않게.
+  // shortcut: 옛 키 이름이 여기 남는다, 이전 판 사용자가 다 넘어왔다고 볼 때 storeKey 를 지우고 새 키를 상수로 쓴다
+  function storeKey(key, old){
+    let v = null;
+    try{
+      v = localStorage.getItem(old);
+      if(v === null) return key;
+      if(localStorage.getItem(key) === null){
+        try{ localStorage.setItem(key, v); }
+        catch(e){ localStorage.removeItem(old); localStorage.setItem(key, v); }   // 공간이 모자라면 옛 값을 먼저 비우고 쓴다
+      }
+      localStorage.removeItem(old);       // 새 키가 이미 있으면 옛 값은 이전 판 탭이 뒤늦게 쓴 것 — 버린다
+      return key;
+    }catch(e){
+      try{ if(v !== null && localStorage.getItem(old) === null) localStorage.setItem(old, v); }catch(e2){}
+      return old;
+    }
+  }
+  const STORE_KEY = storeKey('3ls.state', 'polyglotBuilder.v1');
+  const PACKS_KEY = storeKey('3ls.customPacks', 'polyglotBuilder.customPacks.v1');
   const SRS_DAYS = [0, 1, 3, 7, 14, 30];       // 누적 복습 간격(일)
   const PASS_SCORE = 80;                        // 레벨 해제 커트라인(%)
   const DAY = 86400000;
@@ -513,8 +550,12 @@ const App = (() => {
   /* ── i18n: UI 언어 = base ─────────────────────────── */
   const I18N = {
     ko:{ contents:'콘텐츠', word:'단어은행', search:'검색', remind:'복습', menu:'메뉴',
-         mScreen:'화면', mTheme:'테마', mPacks:'언어팩', mImport:'＋ 언어팩 가져오기 (JSON)',
-         thSystem:'시스템', thLight:'라이트', thDark:'다크',
+         mScreen:'화면', mTheme:'화면 설정', mPacks:'언어팩', mImport:'＋ 언어팩 가져오기 (JSON)',
+         thSystem:'시스템', thLight:'라이트', thGray:'그레이', thBlack:'블랙', setTheme:'테마',
+         fontUi:'화면 글꼴', fontBody:'본문 글꼴', fontBodyHint:'단어 표·암기카드·문제·읽기 글에 씁니다.',
+         fontHint:'기기에 설치된 글꼴을 고르거나 이름을 적고, 글꼴 파일(.ttf·.otf·.woff2)을 가져올 수 있습니다. 견본이 바뀌지 않으면 그 글꼴이 기기에 없는 것입니다. 고른 글꼴에 없는 글자는 기본 글꼴로 보입니다.',
+         fontDefault:'기본', fontSame:'화면 글꼴과 같게', fontSerif:'명조 계열', fontSans:'고딕 계열',
+         fontName:'글꼴 이름', fontApply:'적용', fontFile:'📁 파일 가져오기', fontBad:'글꼴 파일로 읽을 수 없습니다: {n}',
          tWords:'📖 단어', tFlash:'🃏 암기카드', tGrammar:'📐 문법', tEx:'✏️ 연습', tQuiz:'🏁 시험',
          tRead:'📜 읽기', rdShow:'번역 모두 보기', rdHide:'번역 감추기',
          noRead:'이 레벨에는 읽기 자료가 없습니다.', rdFind:'이 글에서 찾기…',
@@ -580,8 +621,12 @@ const App = (() => {
          packLoaded:'언어팩 "{n}" 을(를) 불러왔습니다! (이 브라우저에 저장됨)',
          packFail:'언어팩을 읽을 수 없습니다: {e} — languages/_template.js 의 스키마를 확인하세요.' },
     en:{ contents:'Contents', word:'Word', search:'Search', remind:'Remind', menu:'Menu',
-         mScreen:'Display', mTheme:'Theme', mPacks:'Language pack', mImport:'＋ Import pack (JSON)',
-         thSystem:'System', thLight:'Light', thDark:'Dark',
+         mScreen:'Display', mTheme:'Appearance', mPacks:'Language pack', mImport:'＋ Import pack (JSON)',
+         thSystem:'System', thLight:'Light', thGray:'Gray', thBlack:'Black', setTheme:'Theme',
+         fontUi:'Interface font', fontBody:'Content font', fontBodyHint:'Used for word tables, flashcards, exercises and reading texts.',
+         fontHint:'Pick a font installed on this device or type its name, or import a font file (.ttf, .otf, .woff2). If the sample does not change, the font is not on this device. Characters the font lacks fall back to the default font.',
+         fontDefault:'Default', fontSame:'Same as interface', fontSerif:'Serif', fontSans:'Sans-serif',
+         fontName:'Font name', fontApply:'Apply', fontFile:'📁 Import file', fontBad:'Not a readable font file: {n}',
          tWords:'📖 Words', tFlash:'🃏 Flashcards', tGrammar:'📐 Grammar', tEx:'✏️ Practice', tQuiz:'🏁 Test',
          tRead:'📜 Reading', rdShow:'Show all translations', rdHide:'Hide translations',
          noRead:'No reading material in this level.', rdFind:'Find in this text…',
@@ -744,6 +789,7 @@ const App = (() => {
     if(view.name==='search'){ el.innerHTML = searchView(); return; } // 통합검색도 활성 팩과 무관
     if(view.name==='downloads'){ el.innerHTML = downloadsView(); return; } // 받은 자료도 활성 팩과 무관
     if(view.name==='library'){ el.innerHTML = libraryView(); return; }
+    if(view.name==='settings'){ el.innerHTML = settingsView(); return; }
     if(!pack()){ el.innerHTML = pickerView(); return; }   // 받은 언어가 없으면 어느 화면이든 언어 선택으로
     if(view.name==='home') el.innerHTML = homeView();
     else if(view.name==='level') el.innerHTML = levelView(view.arg);
@@ -2111,24 +2157,101 @@ const App = (() => {
     applyI18n(); renderContentsMenu(); render();
   }
 
-  /* ── 테마 (시스템/라이트/다크 수동 전환) ────────── */
-  const THEME_KEY = '3ls.theme';
-  function currentTheme(){ return localStorage.getItem(THEME_KEY) || 'system'; }
-  function applyTheme(mode){
-    const root = document.documentElement;
-    if(mode==='light'||mode==='dark') root.setAttribute('data-theme', mode);
-    else root.removeAttribute('data-theme'); // system = 브라우저 설정 따름
-    const el = document.getElementById('themeLabel');
-    if(el) el.textContent = {system:T('thSystem'), light:T('thLight'), dark:T('thDark')}[mode] || T('thSystem');
-    const isDark = mode==='dark' ||
-      (mode==='system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    const mc = document.querySelector('meta[name="theme-color"]');
-    if(mc) mc.setAttribute('content', isDark? '#1c2030' : '#ffffff');
+  /* ── 화면 설정: 테마 ─────────────────────────────── */
+  // 시스템 = 기기 설정을 따라 라이트·그레이. <head> 의 짧은 스크립트가 같은 규칙으로 첫 화면 전에 data-theme 를 단다.
+  const THEME_KEY = '3ls.theme', THEMES = ['system','light','gray','black'];
+  const THEME_NAME = {system:'thSystem', light:'thLight', gray:'thGray', black:'thBlack'};
+  const THEME_BAR = {light:'#ffffff', gray:'#3b3c43', black:'#000000'};   // 폰 상태바 = 헤더 색
+  function currentTheme(){
+    const v = localStorage.getItem(THEME_KEY);
+    return v==='dark' ? 'gray' : THEMES.includes(v) ? v : 'system';   // 'dark' 는 v7.3 까지의 값
   }
-  function cycleTheme(){ // 시스템 → 라이트 → 다크 → 시스템
-    const order = ['system','light','dark'];
-    const next = order[(order.indexOf(currentTheme())+1) % order.length];
-    localStorage.setItem(THEME_KEY, next); applyTheme(next);
+  function applyTheme(mode){
+    const t = mode!=='system' ? mode
+      : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'gray' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+    setTx('themeLabel', T(THEME_NAME[mode]));
+    const mc = document.querySelector('meta[name="theme-color"]');
+    if(mc) mc.setAttribute('content', THEME_BAR[t]);
+  }
+  function setTheme(mode){
+    localStorage.setItem(THEME_KEY, mode); applyTheme(mode);
+    if(view.name==='settings') render();
+  }
+
+  /* ── 화면 설정: 글꼴 (화면 · 본문) ─────────────────── */
+  // 이름을 고르면 CSS 글꼴 스택 맨 앞에 끼운다(--ui-pick / --body-pick). 없는 글자는 뒤의 기본 글꼴이 맡는다.
+  // 파일은 버전 없는 캐시 3ls-fonts 에 두고 부팅 때 FontFace 로 등록한다 — 오프라인·폰에서도 된다.
+  const FONT_KEY = '3ls.fonts', FONT_CACHE = '3ls-fonts', FONT_SLOTS = ['ui','body'];
+  const FONT_PRESETS = ['Pretendard','Noto Sans KR','Noto Serif KR','Nanum Gothic','Nanum Myeongjo','Malgun Gothic'];
+  const FONT_SAMPLE = 'Aa Bb 가나다 あア 漢字 123';
+  const fontFaces = {};
+  function fontCfg(){ try{ return JSON.parse(localStorage.getItem(FONT_KEY)) || {}; }catch(e){ return {}; } }
+  const fontCss = n => /^(serif|sans-serif)$/.test(n) ? n : '"' + String(n).replace(/["\\;{}<>]/g,'') + '"';
+  async function applyFonts(){
+    const c = fontCfg(), st = document.documentElement.style;
+    for(const slot of FONT_SLOTS){
+      const f = c[slot] || {}; let v = '';
+      if(fontFaces[slot]){ document.fonts.delete(fontFaces[slot]); delete fontFaces[slot]; }
+      if(f.file){
+        try{
+          const r = await (await caches.open(FONT_CACHE)).match('font-' + slot);
+          if(r){
+            const face = await new FontFace('3ls-' + slot, await r.arrayBuffer()).load();
+            document.fonts.add(face); fontFaces[slot] = face; v = '"3ls-' + slot + '",';
+          }
+        }catch(e){ console.warn('[font]', slot, e); }
+      }else if(f.name) v = fontCss(f.name) + ',';
+      if(v) st.setProperty('--' + slot + '-pick', v); else st.removeProperty('--' + slot + '-pick');
+    }
+  }
+  function setFont(slot, v){
+    if(!FONT_SLOTS.includes(slot)) return;
+    const c = fontCfg(), was = c[slot];
+    if(v) c[slot] = v; else delete c[slot];
+    localStorage.setItem(FONT_KEY, JSON.stringify(c));
+    if(was && was.file && !(v && v.file) && window.caches) caches.open(FONT_CACHE).then(k => k.delete('font-' + slot));   // 안 쓰는 파일은 기기에서도 지운다
+    applyFonts().then(() => { if(view.name==='settings') render(); });
+  }
+  function setFontName(slot, n){ n = String(n||'').trim(); setFont(slot, n ? {name:n} : null); }
+  async function importFont(slot, input){
+    const file = input.files && input.files[0]; input.value = '';
+    if(!file) return;
+    if(!window.caches) return alert(T('libNoCache'));
+    try{
+      const buf = await file.arrayBuffer();
+      await new FontFace('3ls-check', buf).load();        // 글꼴 파일이 아니면 여기서 거절된다
+      await (await caches.open(FONT_CACHE)).put('font-' + slot, new Response(buf, {headers:{'content-type': file.type || 'font/ttf'}}));
+      setFont(slot, {file: file.name});
+    }catch(e){ alert(TF('fontBad', {n: file.name})); }
+  }
+  function settingsView(){
+    const cur = currentTheme();
+    const tp = t => `<div class="tp" data-theme="${t}"><i>📚</i><i>⚙</i><div><b>Aa</b> <small>24</small><br><span class="ok">✓</span> <span class="go">▶</span></div></div>`;
+    const themes = THEMES.map(m => `<button class="theme-opt ${m===cur?'on':''}" aria-pressed="${m===cur}" onclick="App.setTheme('${m}')">
+        ${m==='system' ? `<div class="tp-two">${tp('light')}${tp('gray')}</div>` : tp(m)}<b>${T(THEME_NAME[m])}</b></button>`).join('');
+    const c = fontCfg();
+    const fontCard = slot => {
+      const f = c[slot] || {};
+      const chip = (n, label) => `<button class="wb-chip ${!f.file && (f.name||'')===n ? 'on' : ''}"${n ? ` style="font-family:${esc(fontCss(n))}, var(--font)"` : ''} onclick="App.setFontName('${slot}','${jattr(n)}')">${esc(label || n)}</button>`;
+      const chips = [chip('', T(slot==='body' ? 'fontSame' : 'fontDefault')), chip('serif', T('fontSerif')), chip('sans-serif', T('fontSans')),
+        ...FONT_PRESETS.map(n => chip(n)), f.file ? `<button class="wb-chip on">📁 ${esc(f.file)}</button>` : ''].join('');
+      const custom = !f.file && f.name && !FONT_PRESETS.includes(f.name) && !/^(serif|sans-serif)$/.test(f.name) ? f.name : '';
+      return `<div class="card"><h2>${T(slot==='body' ? 'fontBody' : 'fontUi')}</h2>
+        ${slot==='body' ? `<p class="sub">${T('fontBodyHint')}</p>` : ''}
+        <div class="font-sample ${slot}">${FONT_SAMPLE}</div>
+        <div class="wb-chips">${chips}</div>
+        <div class="font-row">
+          <input id="fontIn-${slot}" value="${esc(custom)}" placeholder="${esc(T('fontName'))}" aria-label="${esc(T('fontName'))}"
+            onkeydown="if(event.key==='Enter') App.setFontName('${slot}', this.value)">
+          <button class="btn" onclick="App.setFontName('${slot}', document.getElementById('fontIn-${slot}').value)">${T('fontApply')}</button>
+          <label class="btn">${T('fontFile')}<input type="file" accept=".ttf,.otf,.woff,.woff2" hidden onchange="App.importFont('${slot}', this)"></label>
+        </div></div>`;
+    };
+    return `<h1>🎨 ${T('mTheme')}</h1>
+      <div class="card"><h2>${T('setTheme')}</h2><div class="theme-grid">${themes}</div></div>
+      ${fontCard('ui')}${fontCard('body')}
+      <p class="hint">${T('fontHint')}</p>`;
   }
 
   /* ── 헤더 드롭다운 (⚙ 메뉴 · 📂 Contents) ───────── */
@@ -2175,7 +2298,7 @@ const App = (() => {
       else if(on.includes('toggleSearch')) b.title=T('ttSearch');
       else if(on.includes("go('review')")) b.title=T('ttRemind');
     });
-    applyTheme(currentTheme()); // 테마 라벨(시스템/라이트/다크)도 언어에 맞춰 갱신
+    applyTheme(currentTheme()); // 테마 라벨도 언어에 맞춰 갱신
   }
 
   /* ── 초기화 ─────────────────────────────────────── */
@@ -2183,7 +2306,7 @@ const App = (() => {
     const mv = $('#menuVersion'), fv = $('#footerVersion');
     if(mv) mv.textContent = '3Ls v' + APP_VERSION;
     if(fv) fv.textContent = 'v' + APP_VERSION;
-    applyTheme(currentTheme());
+    applyTheme(currentTheme()); applyFonts();
     // 드롭다운 바깥 클릭 시 둘 다 닫기
     document.addEventListener('click', (e)=>{ if(!e.target.closest('.menu-wrap')){ closeMenu(); closeContents(); } });
     // 시스템 테마 변경 시(시스템 모드일 때만) 상태바 색 갱신
@@ -2252,7 +2375,7 @@ const App = (() => {
     toggleSearch, gsSetQuery, gsGoTo,
     toggleRead, rdDoc, rdZoom, rdJump, rdSearch, rdLookup, rdToSearch, rdTapLine, rdSave, rdToggleVert,
     toggleLibrary, libGet, libDel, libOpen, getCourse, dlRefetch, dlForget, dlDelImported, dlClearAll,
-    cycleTheme, toggleMenu, closeMenu, toggleContents, closeContents, togglePick};
+    setTheme, setFontName, importFont, toggleMenu, closeMenu, toggleContents, closeContents, togglePick};
 })();
 </script>
 

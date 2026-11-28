@@ -50,7 +50,7 @@
 ├── CHANGELOG.md          ← 버전 규칙 + 전체 변경 이력
 ├── PROJECT_GUIDE.md      ← (이 문서) 개발자용 상세 가이드
 ├── .claude/
-│   └── launch.json       ← 로컬 개발 서버 설정 (name: polyglot-builder, port 4173)
+│   └── launch.json       ← 로컬 개발 서버 설정 (name: 3ls, port 4173)
 └── languages/            ← 언어팩. 파일명 = target 기준
     ├── _template.js      ← 새 언어팩 작성 가이드/뼈대
     ├── fr.js             ← 프랑스어 코스 (10레벨, 144단어, m:{kr,en})
@@ -162,12 +162,12 @@
 
 ### 5.2 상태(state)와 저장소
 `let S = load()` — 전체 상태. `save()`로 localStorage에 직렬화.
-- **`polyglotBuilder.v1`** (STORE_KEY): `S` = `{ activeLang, base, langs:{ [packId]:{ unlocked, quizBest, srs, doneEx } } }`
+- **`3ls.state`** (STORE_KEY): `S` = `{ activeLang, base, langs:{ [packId]:{ unlocked, quizBest, srs, doneEx } } }`
   - `activeLang`: 현재 보고 있는 팩 id
   - `base`: 현재 설명 언어(`'kr'`|`'en'`) = UI 언어
   - `langs[id].srs`: 간격 반복(SRS) 상태 `{ [단어]:{box,due} }`
   - `langs[id].quizBest/doneEx`: 시험 최고점 / 완료한 연습 (레벨 잠금엔 더 이상 안 쓰임)
-- **`polyglotBuilder.customPacks.v1`** (PACKS_KEY): JSON으로 가져온 커스텀 팩 보관(브라우저 저장)
+- **`3ls.customPacks`** (PACKS_KEY): JSON으로 가져온 커스텀 팩 보관(브라우저 저장)
 - **`3ls.colHidden`**: 표에서 접은 열 목록
 - **`3ls.wbMode`**: 단어은행 표/카드 모드
 - **`3ls.theme`**: `system`|`light`|`dark`
@@ -284,7 +284,7 @@ registerMeanings('zh', 'en', {
 ## 9. 개발 워크플로우
 
 ### 9.1 로컬 실행
-- `.claude/launch.json`에 개발 서버 설정(`polyglot-builder`, `npx http-server`, port **4173**).
+- `.claude/launch.json`에 개발 서버 설정(`3ls`, `npx http-server`, port **4173**).
 - 그냥 `index.html`을 브라우저로 열어도 학습 기능은 됨. 단 **PWA/서비스워커는 `http(s)://`에서만** 켜짐(`file://`은 SW 비활성).
 - 변경 검증 시: 브라우저 콘솔에서 서비스워커 unregister + `caches` 삭제 후 새로고침해야 최신본이 뜬다(캐시 때문).
 

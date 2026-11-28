@@ -1,5 +1,5 @@
 {
- "_about": "🇪🇸 스페인어 언어팩 — Polyglot Builder\n프랑스어 팩과 동일한 10레벨 CEFR 구조를 따르되, 스페인어 고유 문법에\n맞게 커리큘럼을 조정함:\n- L2: ser vs estar 구분 (프랑스어 être 하나와 달리 둘로 나뉨)\n- L5: 어간모음변화 동사 (dormir → duermo)\n- L6: passé composé 대신 pretérito indefinido 중심\n- L8: gustar 역구조 (me gusta...)\n- L10: si + 접속법 과거(fuera) + condicional",
+ "_about": "🇪🇸 스페인어 언어팩 — 3Ls\n프랑스어 팩과 동일한 10레벨 CEFR 구조를 따르되, 스페인어 고유 문법에\n맞게 커리큘럼을 조정함:\n- L2: ser vs estar 구분 (프랑스어 être 하나와 달리 둘로 나뉨)\n- L5: 어간모음변화 동사 (dormir → duermo)\n- L6: passé composé 대신 pretérito indefinido 중심\n- L8: gustar 역구조 (me gusta...)\n- L10: si + 접속법 과거(fuera) + condicional",
  "id": "es",
  "target": "es",
  "name": "스페인어",

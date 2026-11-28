@@ -8,10 +8,11 @@
    (예: '3ls-v3.1' → '3ls-v3.2') 옛 캐시가 정리됩니다. 버전 규칙은 CHANGELOG.md 참고.
    경로는 모두 상대경로 → GitHub Pages 하위경로(/repo/)에서도 그대로 동작.
    ===================================================================== */
-const CACHE = '3ls-v7.3.0.0';
+const CACHE = '3ls-v7.3.1.1';
 // 서재에서 받은 원서는 버전 안 붙은 별도 캐시에 둔다.
 // CACHE 안에 두면 앱을 업데이트할 때마다 activate 가 받아둔 책을 통째로 지운다.
 const LIB = '3ls-library';
+const FONTS = '3ls-fonts';   // 화면 설정에서 가져온 글꼴 파일 — 같은 이유로 버전 없이 둔다
 
 // 오프라인 첫 실행에 필요한 앱 셸. 언어팩을 추가하면 여기에도 넣어주세요.
 const APP_SHELL = [
@@ -41,7 +42,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== CACHE && k !== LIB).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== CACHE && k !== LIB && k !== FONTS).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
