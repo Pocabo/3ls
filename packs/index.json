@@ -22,16 +22,19 @@
   {
    "id": "ja-food",
    "file": "ja-food.json",
-   "name": "일본 음식",
+   "name": {
+    "kr": "일본 음식",
+    "en": "Japanese Food"
+   },
    "flag": "🇯🇵",
    "target": "ja",
    "words": 90,
-   "size": "29 KB",
+   "size": "33 KB",
    "desc": {
     "kr": "일본 식재료·요리·조리법·라멘 용어 사전 — 요미가나·예문·팁 포함.",
     "en": "Japanese food words — ingredients, dishes, cooking and ramen terms, with readings and examples."
    },
-   "rev": "7b9c32a59185",
+   "rev": "d955a511649f",
    "bases": [
     "kr",
     "en"
