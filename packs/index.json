@@ -108,6 +108,146 @@
    ]
   },
   {
+   "id": "hsk-1",
+   "file": "hsk-1.json",
+   "name": {
+    "kr": "HSK 1급 단어 사전",
+    "en": "HSK Level 1 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 1급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 1 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "31 KB",
+   "rev": "827b8cde453e",
+   "words": 300,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-2",
+   "file": "hsk-2.json",
+   "name": {
+    "kr": "HSK 2급 단어 사전",
+    "en": "HSK Level 2 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 2급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 2 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "23 KB",
+   "rev": "0f3e72d215bc",
+   "words": 200,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-3",
+   "file": "hsk-3.json",
+   "name": {
+    "kr": "HSK 3급 단어 사전",
+    "en": "HSK Level 3 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 3급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 3 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "53 KB",
+   "rev": "8d15da8ff203",
+   "words": 500,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-4",
+   "file": "hsk-4.json",
+   "name": {
+    "kr": "HSK 4급 단어 사전",
+    "en": "HSK Level 4 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 4급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 4 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "101 KB",
+   "rev": "732ff53c3964",
+   "words": 999,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-5",
+   "file": "hsk-5.json",
+   "name": {
+    "kr": "HSK 5급 단어 사전",
+    "en": "HSK Level 5 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 5급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 5 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "163 KB",
+   "rev": "82e6d5176d10",
+   "words": 1600,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-6",
+   "file": "hsk-6.json",
+   "name": {
+    "kr": "HSK 6급 단어 사전",
+    "en": "HSK Level 6 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 6급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Level 6 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "179 KB",
+   "rev": "a565482b52a0",
+   "words": 1800,
+   "bases": [
+    "en"
+   ]
+  },
+  {
+   "id": "hsk-7-9",
+   "file": "hsk-7-9.json",
+   "name": {
+    "kr": "HSK 7-9급 단어 사전",
+    "en": "HSK Levels 7–9 Vocabulary"
+   },
+   "flag": "🇨🇳",
+   "target": "zh",
+   "desc": {
+    "kr": "HSK 3.0 7-9급 어휘(2025 시험 대강)를 병음 순으로 모은 열람용 사전. 병음·영어 뜻·정자·양사가 붙어 있습니다. 한국어 뜻은 아직 없어, 열면 설명 언어가 English 로 바뀝니다. 낱말 목록은 ofou/hsk, 영어 뜻은 CC-CEDICT. CC BY-SA 4.0.",
+    "en": "A browse-only Chinese–English dictionary of the HSK 3.0 Levels 7–9 vocabulary (2025 syllabus) in pinyin order, with pinyin, traditional forms and measure words. Word list: ofou/hsk. English glosses: CC-CEDICT. CC BY-SA 4.0."
+   },
+   "size": "569 KB",
+   "rev": "df045d4ea6e9",
+   "words": 5599,
+   "bases": [
+    "en"
+   ]
+  },
+  {
    "id": "kr-hanja",
    "file": "kr-hanja.json",
    "name": "한자어",

@@ -3,7 +3,7 @@
 CEFR 기반 10레벨 커리큘럼으로 언어를 학습하는 **설치형 웹앱(PWA)** 입니다.
 서버·앱스토어·APK 불필요 — 브라우저로 열거나, 홈 화면에 설치해 **오프라인**으로 쓸 수 있습니다.
 
-**현재 버전: v7.3.1.1** — 변경 이력과 버전 규칙은 [CHANGELOG.md](CHANGELOG.md) 참고.
+**현재 버전: v7.3.1.2** — 변경 이력과 버전 규칙은 [CHANGELOG.md](CHANGELOG.md) 참고.
 > 요약(4자리 `LANG.MAJOR.MINOR.PATCH`): **LANG**=지원 언어 수, **MAJOR**=대형 기능/새 콘텐츠 축(단어은행·새 번역 방향 등), **MINOR**=UI·UX 변경, **PATCH**=오류 수정·기존 팩 단어 추가. 왼쪽이 오르면 오른쪽은 0으로 리셋.
 > LANG 자리만 봐도 지원 언어 개수를 알 수 있습니다. 새 버전을 낼 땐 `index.html`의 `APP_VERSION`, `service-worker.js`의 `CACHE`, `manifest.json`의 `version`, 이 문서의 현재 버전을 함께 올려주세요.
 
@@ -94,6 +94,7 @@ CEFR이 맞지 않는 언어라 문법 순서로 단계를 짠습니다. **286�
 │   ├── aozora.py           ← 青空文庫 텍스트(루비·Shift-JIS) 전용 변환기
 │   ├── jlpt_build.py       ← JLPT 단어장 생성기 (Waller 목록 + 한국어기초사전)
 │   ├── jlpt_manual.tsv     ← 사전에 없는 JLPT 낱말의 뜻 (사람이 적음)
+│   ├── hsk_build.py        ← HSK 3.0 단어장 생성기 (2025 대강 목록 + CC-CEDICT 영어 뜻)
 │   ├── catalog.py          ← 세 목록(index.json)의 크기·낱말 수·rev 갱신 — 버전 올리기 전에 돌린다
 │   └── 원서-작성법.md      ← 텍스트 파일을 어떻게 적는가
 ├── library/            ← 서재 「원서」 (받기를 누른 것만 내려받는다 — APP_SHELL에 넣지 말 것)
@@ -101,7 +102,7 @@ CEFR이 맞지 않는 언어라 문법 순서로 단계를 짠습니다. **286�
 │   └── *.json          ← 원서 본문 = 그냥 언어팩
 ├── packs/              ← 서재 「단어장」 — 사전 팩도 골라 받는다 (APP_SHELL에 넣지 말 것)
 │   ├── index.json      ← 목록 (library/index.json 과 같은 형식)
-│   └── *.json          ← 확장 어휘·일본 음식·오노마토페·JLPT·현지 회화·한자어·고사성어·1급 배정한자
+│   └── *.json          ← 확장 어휘·일본 음식·오노마토페·JLPT·현지 회화·HSK·한자어·고사성어·1급 배정한자
 └── languages/           ← 언어 본과정 — 언어 선택 화면에서 골라 받는다 (APP_SHELL에 넣지 말 것)
     ├── index.json       ← 언어 목록. 같은 target 의 항목들이 그 언어의 본과정 묶음
     ├── fr.json · es.json · ja.json · zh.json · la.json · hanja3·2·1.json · jlpt-n1-vocab.json
@@ -150,6 +151,9 @@ RTL 문자(아랍어·히브리어 등)는 별도 설정 없이 자동으로 올
 | Jonathan Waller JLPT 어휘 목록 — [stephenmk/yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab) 정리본 | 서재 단어장 `packs/jlpt-n3.json` · `jlpt-n1.json` 의 낱말 목록·영어 뜻 | CC BY / CC BY-SA 4.0 |
 | 국립국어원 [한국어기초사전](https://krdict.korean.go.kr/) 일본어 대역어 | 같은 단어장의 한국어 뜻 | CC BY-SA 2.0 KR |
 | 국립국어원 [한국어기초사전](https://krdict.korean.go.kr/) 발음·뜻풀이 | 단어장 `packs/kr-hanja.json` 의 「일본어와 같은 한자어」 | CC BY-SA 2.0 KR |
+| HSK 3.0 시험 대강(2025) 어휘 — [ofou/hsk](https://github.com/ofou/hsk) 词汇.csv | 서재 단어장 `packs/hsk-*.json` 의 낱말 목록·병음·급 | MIT |
+| [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) | 같은 단어장의 영어 뜻·정자·양사 | CC BY-SA 4.0 |
 
 JLPT 단어장에서 사전으로 뜻을 찾지 못한 낱말과, 사전 매칭이 틀려 바로잡은 낱말의 뜻은 `tools/jlpt_manual.tsv` 에 사람이 적었습니다.
 두 JLPT 단어장은 위 자료를 가공한 것으로 CC BY-SA 4.0 을 따르며, `tools/jlpt_build.py` 로 다시 만듭니다.
+HSK 단어장도 CC BY-SA 4.0 을 따르며 `tools/hsk_build.py` 로 다시 만듭니다. 영어 뜻은 CC-CEDICT 의 뜻풀이를 고르고 자른 것입니다.
